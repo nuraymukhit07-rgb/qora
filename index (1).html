@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>qara — қою қуырылған кофе</title>
+  <meta name="description" content="qara — қою қуырылған кофе. Тығыз дәм, қышқылсыз.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="top">
+    <a class="logo" href="#top">qara</a>
+    <nav>
+      <a href="#about">Біз туралы</a>
+      <a href="#coffee">Кофе</a>
+      <a href="#list">Тізім</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" id="hero">
+      <h1 class="word" aria-label="qara">
+        <span class="word-base" aria-hidden="true">qara</span>
+        <span class="word-lit" aria-hidden="true">qara</span>
+      </h1>
+      <p class="hero-line">Қою қуырылған кофе. Тығыз дәм, қышқылсыз.</p>
+    </section>
+
+    <section class="about" id="about">
+      <p>Qara — қара түс, қара кофе. Біз бір ғана дәм жасаймыз: терең, тығыз, сәл ащы, қара шоколадтың нотасымен. Кофені шағын партиямен қуырып, қуырылған күннен кейін үш күн ішінде жөнелтеміз.</p>
+    </section>
+
+    <section class="coffee" id="coffee">
+      <h2>Үш түр. Артығы керек емес.</h2>
+      <ul class="menu">
+        <li>
+          <div>
+            <h3>Эспрессо</h3>
+            <p>Қара шоколад, күйдірілген қант, қою дене.</p>
+          </div>
+          <span class="price">4 500 ₸ <small>250 г</small></span>
+        </li>
+        <li>
+          <div>
+            <h3>Сүзгі</h3>
+            <p>Жаңғақ, какао, қышқылсыз жұмсақ ащылық.</p>
+          </div>
+          <span class="price">4 200 ₸ <small>250 г</small></span>
+        </li>
+        <li>
+          <div>
+            <h3>Кофеинсіз</h3>
+            <p>Дәл сол профиль, кофеинсіз. Кешке арналған.</p>
+          </div>
+          <span class="price">4 800 ₸ <small>250 г</small></span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="list" id="list">
+      <h2>Келесі партия — бір аптадан кейін</h2>
+      <p>Поштаңызды қалдырыңыз — тапсырыс ашылғанда жазамыз.</p>
+      <form id="signup" novalidate>
+        <label class="sr" for="email">Эл. пошта</label>
+        <input id="email" name="email" type="email" placeholder="you@mail.com" autocomplete="email" required>
+        <button type="submit">Тізімге жазылу</button>
+        <p class="msg" id="msg" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <span>qara © <span id="year">2026</span></span>
+    <a href="mailto:hello@qara.kz">hello@qara.kz</a>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
