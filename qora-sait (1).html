@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>қора — тёмная обжарка</title>
+  <meta name="description" content="қора — кофе тёмной обжарки. Плотный вкус, без кислоты.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --black: #000;
+  --shade: #181818;
+  --ash: #8d8d8d;
+  --bone: #f1ede6;
+  --line: #2a2a2a;
+  --display: "Unbounded", "Arial Black", sans-serif;
+  --body: "Onest", system-ui, sans-serif;
+  --pad: clamp(20px, 5vw, 64px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--black);
+  color: var(--bone);
+  font-family: var(--body);
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+a { color: inherit; text-decoration: none; }
+a:focus-visible, button:focus-visible, input:focus-visible {
+  outline: 2px solid var(--bone);
+  outline-offset: 4px;
+}
+
+.sr {
+  position: absolute; width: 1px; height: 1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* Header */
+.top {
+  position: fixed; inset: 0 0 auto 0; z-index: 5;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 20px var(--pad);
+  mix-blend-mode: difference;
+}
+.logo { font-family: var(--display); font-weight: 800; font-size: 20px; }
+.top nav { display: flex; gap: 28px; font-size: 15px; }
+.top nav a:hover { text-decoration: underline; text-underline-offset: 6px; }
+
+/* Hero: the one memorable thing — a light that moves across the word */
+.hero {
+  min-height: 100svh;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 0 var(--pad) clamp(32px, 6vh, 64px);
+  --x: 50%; --y: 40%;
+}
+.word {
+  position: relative;
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(120px, 34vw, 520px);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+}
+.word-base { color: var(--shade); display: block; }
+.word-lit {
+  position: absolute; inset: 0;
+  color: var(--bone);
+  -webkit-mask-image: radial-gradient(circle 22vmax at var(--x) var(--y), #000 0%, transparent 100%);
+          mask-image: radial-gradient(circle 22vmax at var(--x) var(--y), #000 0%, transparent 100%);
+  pointer-events: none;
+}
+.hero-line {
+  margin: 28px 0 0;
+  max-width: 28ch;
+  color: var(--ash);
+}
+
+/* About */
+.about {
+  padding: clamp(80px, 16vh, 180px) var(--pad);
+  border-top: 1px solid var(--line);
+}
+.about p {
+  margin: 0;
+  max-width: 24em;
+  font-size: clamp(22px, 3.2vw, 40px);
+  line-height: 1.35;
+}
+
+/* Coffee list */
+.coffee, .list { padding: clamp(60px, 12vh, 140px) var(--pad); border-top: 1px solid var(--line); }
+h2 {
+  margin: 0 0 48px;
+  max-width: 18ch;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: clamp(24px, 3.4vw, 44px);
+  line-height: 1.15;
+}
+.menu { list-style: none; margin: 0; padding: 0; }
+.menu li {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 24px;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--line);
+  transition: padding-left .25s ease;
+}
+.menu li:first-child { border-top: 1px solid var(--line); }
+.menu li:hover { padding-left: 16px; }
+.menu h3 { margin: 0 0 4px; font-family: var(--display); font-weight: 600; font-size: 24px; }
+.menu p { margin: 0; color: var(--ash); max-width: 38ch; }
+.price { white-space: nowrap; font-size: 20px; }
+.price small { color: var(--ash); font-size: 14px; margin-left: 6px; }
+
+/* Signup */
+.list p { margin: 0 0 32px; color: var(--ash); }
+form { display: flex; flex-wrap: wrap; gap: 12px; max-width: 640px; }
+input {
+  flex: 1 1 260px;
+  padding: 16px 20px;
+  background: transparent; color: var(--bone);
+  border: 1px solid var(--ash); border-radius: 0;
+  font: inherit;
+}
+input::placeholder { color: #5a5a5a; }
+button {
+  padding: 16px 28px;
+  background: var(--bone); color: var(--black);
+  border: 1px solid var(--bone); border-radius: 0;
+  font: 500 17px var(--body);
+  cursor: pointer;
+  transition: background .2s, color .2s;
+}
+button:hover { background: transparent; color: var(--bone); }
+.msg { flex-basis: 100%; min-height: 1.6em; margin: 4px 0 0 !important; color: var(--bone) !important; }
+.msg.error { color: #ff8a80 !important; }
+
+/* Footer */
+footer {
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+  padding: 32px var(--pad);
+  border-top: 1px solid var(--line);
+  color: var(--ash); font-size: 15px;
+}
+footer a:hover { color: var(--bone); }
+
+@media (max-width: 600px) {
+  .top nav { gap: 16px; }
+  .menu li { flex-direction: column; gap: 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .menu li { transition: none; }
+}
+
+</style>
+</head>
+<body>
+
+  <header class="top">
+    <a class="logo" href="#top">қора</a>
+    <nav>
+      <a href="#about">О нас</a>
+      <a href="#coffee">Кофе</a>
+      <a href="#list">Список</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" id="hero">
+      <h1 class="word" aria-label="қора">
+        <span class="word-base" aria-hidden="true">қора</span>
+        <span class="word-lit" aria-hidden="true">қора</span>
+      </h1>
+      <p class="hero-line">Кофе тёмной обжарки. Плотный вкус, без кислоты.</p>
+    </section>
+
+    <section class="about" id="about">
+      <p>Қора по-казахски — «чёрный». Мы делаем один вкус: глубокий, горьковатый, с нотой тёмного шоколада. Обжариваем небольшими партиями и отправляем в течение трёх дней после обжарки.</p>
+    </section>
+
+    <section class="coffee" id="coffee">
+      <h2>Три позиции. Больше не нужно.</h2>
+      <ul class="menu">
+        <li>
+          <div>
+            <h3>Эспрессо</h3>
+            <p>Тёмный шоколад, жжёный сахар, густое тело.</p>
+          </div>
+          <span class="price">4 500 ₸ <small>250 г</small></span>
+        </li>
+        <li>
+          <div>
+            <h3>Фильтр</h3>
+            <p>Орех, какао, мягкая горчинка без кислоты.</p>
+          </div>
+          <span class="price">4 200 ₸ <small>250 г</small></span>
+        </li>
+        <li>
+          <div>
+            <h3>Декаф</h3>
+            <p>Тот же профиль, без кофеина. Для вечера.</p>
+          </div>
+          <span class="price">4 800 ₸ <small>250 г</small></span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="list" id="list">
+      <h2>Следующая партия — через неделю</h2>
+      <p>Оставьте почту — напишем, когда откроется заказ.</p>
+      <form id="signup" novalidate>
+        <label class="sr" for="email">Эл. почта</label>
+        <input id="email" name="email" type="email" placeholder="you@mail.com" autocomplete="email" required>
+        <button type="submit">Записаться в список</button>
+        <p class="msg" id="msg" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <span>қора © <span id="year">2026</span></span>
+    <a href="mailto:hello@qora.kz">hello@qora.kz</a>
+  </footer>
+
+  <script>
+(function () {
+  'use strict';
+
+  // Год в подвале
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Свет, который двигается по слову «қора»
+  var hero = document.getElementById('hero');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var userControlled = false;
+
+  function setLight(x, y) {
+    var r = hero.getBoundingClientRect();
+    hero.style.setProperty('--x', (x - r.left) + 'px');
+    hero.style.setProperty('--y', (y - r.top) + 'px');
+  }
+
+  hero.addEventListener('pointermove', function (e) {
+    userControlled = true;
+    setLight(e.clientX, e.clientY);
+  });
+
+  // Без курсора (телефон, тачпад) свет медленно плывёт сам
+  if (!reduce) {
+    var t = 0;
+    (function drift() {
+      if (!userControlled) {
+        t += 0.006;
+        var r = hero.getBoundingClientRect();
+        var x = r.width * (0.5 + 0.35 * Math.sin(t));
+        var y = r.height * (0.35 + 0.15 * Math.cos(t * 1.3));
+        hero.style.setProperty('--x', x + 'px');
+        hero.style.setProperty('--y', y + 'px');
+      }
+      requestAnimationFrame(drift);
+    })();
+  }
+
+  // Форма: «Записаться в список»
+  var form = document.getElementById('signup');
+  var input = document.getElementById('email');
+  var msg = document.getElementById('msg');
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var value = input.value.trim();
+    var ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+
+    if (!ok) {
+      msg.textContent = 'Проверьте адрес: он должен выглядеть как name@mail.com.';
+      msg.classList.add('error');
+      input.focus();
+      return;
+    }
+
+    // Здесь подключите отправку на ваш сервис рассылки (fetch / форма).
+    msg.classList.remove('error');
+    msg.textContent = 'Вы в списке. Напишем, когда откроется заказ.';
+    form.reset();
+  });
+})();
+
+</script>
+</body>
+</html>
