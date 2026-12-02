@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>қора — тёмная обжарка</title>
+  <meta name="description" content="қора — кофе тёмной обжарки. Плотный вкус, без кислоты.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="top">
+    <a class="logo" href="#top">қора</a>
+    <nav>
+      <a href="#about">О нас</a>
+      <a href="#coffee">Кофе</a>
+      <a href="#list">Список</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" id="hero">
+      <h1 class="word" aria-label="қора">
+        <span class="word-base" aria-hidden="true">қора</span>
+        <span class="word-lit" aria-hidden="true">қора</span>
+      </h1>
+      <p class="hero-line">Кофе тёмной обжарки. Плотный вкус, без кислоты.</p>
+    </section>
+
+    <section class="about" id="about">
+      <p>Қора по-казахски — «чёрный». Мы делаем один вкус: глубокий, горьковатый, с нотой тёмного шоколада. Обжариваем небольшими партиями и отправляем в течение трёх дней после обжарки.</p>
+    </section>
+
+    <section class="coffee" id="coffee">
+      <h2>Три позиции. Больше не нужно.</h2>
+      <ul class="menu">
+        <li>
+          <div>
+            <h3>Эспрессо</h3>
+            <p>Тёмный шоколад, жжёный сахар, густое тело.</p>
+          </div>
+          <span class="price">4 500 ₸ <small>250 г</small></span>
+        </li>
+        <li>
+          <div>
+            <h3>Фильтр</h3>
+            <p>Орех, какао, мягкая горчинка без кислоты.</p>
+          </div>
+          <span class="price">4 200 ₸ <small>250 г</small></span>
+        </li>
+        <li>
+          <div>
+            <h3>Декаф</h3>
+            <p>Тот же профиль, без кофеина. Для вечера.</p>
+          </div>
+          <span class="price">4 800 ₸ <small>250 г</small></span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="list" id="list">
+      <h2>Следующая партия — через неделю</h2>
+      <p>Оставьте почту — напишем, когда откроется заказ.</p>
+      <form id="signup" novalidate>
+        <label class="sr" for="email">Эл. почта</label>
+        <input id="email" name="email" type="email" placeholder="you@mail.com" autocomplete="email" required>
+        <button type="submit">Записаться в список</button>
+        <p class="msg" id="msg" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <span>қора © <span id="year">2026</span></span>
+    <a href="mailto:hello@qora.kz">hello@qora.kz</a>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
